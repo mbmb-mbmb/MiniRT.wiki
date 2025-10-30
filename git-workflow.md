@@ -1,6 +1,6 @@
 We are using git worktree on this project. That means instead of switching between branches locally, we have different folders for main and feature branches. Here are the steps:
 
-### # Creating a new branch:
+### Creating a new branch:
 1. Main is up-to-date. 
 in main branch:
 2. `git pull` in main 
