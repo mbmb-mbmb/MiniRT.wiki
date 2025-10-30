@@ -10,7 +10,7 @@ In feature branch:
 use the standard commands you know already `add, commit -m, push` etc. Using [Conventional Commit format](https://github.com/mbmb-mbmb/MiniRT/wiki/conventional-commits).
 
 ### When feature is ready:
-if main is ahead `git rebase origi/main`
+if main is ahead `git rebase origin/main`
 1. Pull request in github
 2. add reviewers
 
