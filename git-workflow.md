@@ -3,7 +3,7 @@ We are using git worktree on this project. That means instead of switching betwe
 ### Creating a new branch:
 1. Main is up-to-date. 
 in main branch:
-2. `git pull` in main 
+2. `git pull` in main
 3.`git worktree add -b <branch_name> ../<path>`
 This creates a new local folder and links it to the main.
 In feature branch:
