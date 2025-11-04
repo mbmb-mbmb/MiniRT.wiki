@@ -84,7 +84,7 @@ $$
 # Matrix
 
 ### Generating a matrix: 
-`<type> mat[nrows][ncols]`
+`<type> matrix[nrows][ncols]`
 
 ### Do something to a matrix:
 ```
