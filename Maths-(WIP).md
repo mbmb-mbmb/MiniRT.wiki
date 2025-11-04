@@ -4,7 +4,7 @@ This is a collection of the maths we think we might need for this project. We ar
 
 # Vector
 
-### Addition: 
+### Vector Addition: 
 
 $$
 \mathbf{a} + \mathbf{b} = 
@@ -17,10 +17,10 @@ $$
 
 `vec_a + vec_b = (a.x + b.x, a.y + ...)`
 
-### Negative: 
+### Vector Negative: 
 `-x, -y, -z, -w`
 
-### Magnitude (length):
+### Vector Magnitude (length):
 
 $$
 |\mathbf{v}| = \sqrt{v_x^2 + v_y^2 + v_z^2}
@@ -29,7 +29,7 @@ $$
 
 `sqrt(x^2 + y^2 + z^2)`
 
-### Normalisation:
+### Vector Normalisation:
 _"Normalising makes your vector exactly one unit long — same direction, fixed length"_
 
 $$
@@ -43,7 +43,7 @@ $$
 
 `(v.x / magnitude(v), v.y / magnitude(v) ... )`
 
-### Dot product:
+### Vector Dot product:
 _"Where are the vectors pointing in relation to each other"_
 
 $$
@@ -60,7 +60,7 @@ with normalised vectors
 
 `dot_p = 0` perpendicular vectors
 
-### cross product:
+### Vector cross product:
 
 _"a new vector perpendicular to the originals"_
 
@@ -120,7 +120,7 @@ while(i < nrows)
    i++;
 }
 ```
-### identity matrix:
+### Identity Matrix:
 
 _"ones on the diagonal. Zeros everywhere else"_
 
@@ -150,7 +150,7 @@ while(i < nrows)
 }
 ```
 
-### Matrix transpose:
+### Matrix Transpose:
 
 _"Rows to columns, columns to rows"_
 
@@ -173,7 +173,7 @@ while(i < nrows)
 }
 ```
 
-### Matrix inverse
+### Matrix Inverse
 
 $$
 A^{-1} = \frac{1}{\det(A)} \, \mathrm{adj}(A)
