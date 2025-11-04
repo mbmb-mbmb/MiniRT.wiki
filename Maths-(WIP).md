@@ -1,18 +1,54 @@
-This is a collection of the maths we think we might need for this project.
+# Overview
 
-### Vector
+This is a collection of the maths we think we might need for this project. We are following _The Ray Tracer Challenge by Jamis Buck_
 
-**Addition:** `vec_a + vec_b = (x.a + x.b, y.a + y.b, z.a + z.b, w.a + w.b)`
+# Vector
 
-**Negative:** `-x, -y, -z, -w`
+### Addition: 
 
-**Magnitude:** `sqrt(x^2, y^2, z^2)`
+$$
+\mathbf{a} + \mathbf{b} = 
+\begin{pmatrix}
+a_x + b_x \\
+a_y + b_y \\
+a_z + b_z
+\end{pmatrix}
+$$
 
-**Normalisation:** `(v.x / magnitude(v), v.y / magnitude(v) ... )`
+`vec_a + vec_b = (a.x + b.x, a.y + ...)`
 
-**Dot product:**
+### Negative: 
+`-x, -y, -z, -w`
 
+### Magnitude (length):
+
+$$
+|\mathbf{v}| = \sqrt{v_x^2 + v_y^2 + v_z^2}
+$$
+
+
+`sqrt(x^2 + y^2 + z^2)`
+
+### Normalisation:
+_"Normalising makes your vector exactly one unit long — same direction, fixed length"_
+
+$$
+\hat{\mathbf{v}} = \frac{\mathbf{v}}{|\mathbf{v}|} = 
+\begin{pmatrix}
+\dfrac{v_x}{|\mathbf{v}|} \\
+\dfrac{v_y}{|\mathbf{v}|} \\
+\dfrac{v_z}{|\mathbf{v}|}
+\end{pmatrix}
+$$
+
+`(v.x / magnitude(v), v.y / magnitude(v) ... )`
+
+### Dot product:
 _"Where are the vectors pointing in relation to each other"_
+
+$$
+\mathbf{a} \cdot \mathbf{b} = a_x b_x + a_y b_y + a_z b_z
+$$
 
 `(a.x * b.x + a.y * b.y + ...)` 
 
@@ -24,9 +60,19 @@ with normalised vectors
 
 `dot_p = 0` perpendicular vectors
 
-**cross product:** 
+### cross product:
 
 _"a new vector perpendicular to the originals"_
+
+$$
+\mathbf{a} \times \mathbf{b} =
+\begin{pmatrix}
+a_y b_z - a_z b_y \\
+a_z b_x - a_x b_z \\
+a_x b_y - a_y b_x
+\end{pmatrix}
+$$
+
 ```
 (a.y * b.z - a.z * b.y, 
  a.z * b.x - a.x * b.z,
@@ -35,11 +81,12 @@ _"a new vector perpendicular to the originals"_
 
 
 
-### Matrix
+# Matrix
 
-**Generating a matrix:** `<type> mat[nrows][ncols]`
+### Generating a matrix: 
+`<type> mat[nrows][ncols]`
 
-**Do something to a matrix:**
+### Do something to a matrix:
 ```
 while(i < nrows)
 {
@@ -53,9 +100,13 @@ while(i < nrows)
 }
 ```
 
-**Matrix multiplication:**
+### Matrix multiplication:
 
 _"a grid of dot products"_
+
+$$
+M_{ij} = \sum_k A_{ik} B_{kj}
+$$
 
 ```
 while(i < nrows)
@@ -69,7 +120,7 @@ while(i < nrows)
    i++;
 }
 ```
-**identity matrix:**
+### identity matrix:
 
 _"ones on the diagonal. Zeros everywhere else"_
 
@@ -99,9 +150,13 @@ while(i < nrows)
 }
 ```
 
-**Transposing matrices:**
+### Matrix transpose:
 
 _"Rows to columns, columns to rows"_
+
+$$
+(A^T)_{ij} = A_{ji}
+$$
 
 ```
 while(i < nrows)
@@ -118,4 +173,9 @@ while(i < nrows)
 }
 ```
 
-***Inverting Matrices***
+### Matrix inverse
+
+$$
+A^{-1} = \frac{1}{\det(A)} \, \mathrm{adj}(A)
+$$
+
