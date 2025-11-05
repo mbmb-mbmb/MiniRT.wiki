@@ -179,3 +179,22 @@ $$
 A^{-1} = \frac{1}{\det(A)} \, \mathrm{adj}(A)
 $$
 
+### determinant of 2x2 matrix
+
+$$
+\begin{bmatrix}
+a & b \\
+c & d \\ 
+\end{bmatrix}
+\mathbf = {ad} - {bc} 
+$$
+
+### submatrix
+
+_"a matrix minus a row and a column"_
+5x5->4x4, 4x4->3x3 ...
+
+```
+submatrix(M, i, j) = M - row(i) and col(j)
+``` 
+
