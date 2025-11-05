@@ -175,10 +175,6 @@ while(i < nrows)
 
 ### Matrix Inverse
 
-$$
-A^{-1} = \frac{1}{\det(A)} \, \mathrm{adj}(A)
-$$
-
 ### determinant of 2x2 matrix
 
 $$
@@ -189,12 +185,20 @@ c & d \\
 \mathbf = {ad} - {bc} 
 $$
 
+```
+M[0][0] * M[1][1] - M[0][1] * M[1][0]
+```
+
 ### submatrix
 
 _"a matrix minus a row and a column"_
 5x5->4x4, 4x4->3x3 ...
 
 ```
-submatrix(M, i, j) = M - row(i) and col(j)
+submatrix(M, i, j)
+{
+    M.remove_row(i);
+    M.remove_col(j);
+}
 ``` 
 
