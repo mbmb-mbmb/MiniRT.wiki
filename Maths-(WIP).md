@@ -27,7 +27,7 @@ $$
 $$
 
 
-`sqrt(x^2 + y^2 + z^2)`
+`abs(sqrt(x^2 + y^2 + z^2))`
 
 ### Vector Normalisation:
 _"Normalising makes your vector exactly one unit long — same direction, fixed length"_
