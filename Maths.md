@@ -367,3 +367,40 @@ scaling(x, y, z)
 One rotation is $$360^\circ\$$ or $$2\pi\$$ radians.
 
 $$\{radians}(deg) = \frac{deg}{180} \pi$$
+
+And we need one matrix per dimension. And the multiplications are NOT commutative.
+
+
+$$
+R_x(r) = 
+\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & cos r & -sin r & 0 \\
+0 & sin r & cos r & 0 \\
+0 & 0 & 0 & 1 \\
+\end{bmatrix}
+$$
+
+$$
+R_y(r) = 
+\begin{bmatrix}
+cos r & 0 & sin r & 0 \\
+0 & 1 & 0 & 0 \\
+-sin r & 0 & cos r & 0 \\
+0 & 0 & 0 & 1 \\
+\end{bmatrix}
+$$
+
+$$
+R_z(r) = 
+\begin{bmatrix}
+cos r & -sin r & 0 & 0 \\
+sin r & cos r & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+\end{bmatrix}
+$$
+
+$$
+R = Rz * Ry * Rx;
+$$
