@@ -360,3 +360,10 @@ scaling(x, y, z)
     return M;   
 }
 ```
+
+### Rotation
+
+
+One rotation is $$360^\circ\$$ or $$2\pi\$$ radians.
+
+$$\{radians}(deg) = \frac{deg}{180} \pi$$
