@@ -335,6 +335,7 @@ translation(x, y, z)
     M[0][3] = x;
     M[1][3] = y;
     M[2][3] = z;
+   //M[3][3] = w; //What do we do here?
     return M;
 }
 ```
