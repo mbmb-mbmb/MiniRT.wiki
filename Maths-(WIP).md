@@ -335,7 +335,28 @@ translation(x, y, z)
     M[0][3] = x;
     M[1][3] = y;
     M[2][3] = z;
-   //M[3][3] = w; //What do we do here?
     return M;
+}
+```
+
+### Scaling
+
+$$
+\begin{bmatrix}
+x & 0 & 0 & 0 \\
+0 & y & 0 & 0 \\
+0 & 0 & z & 0 \\
+0 & 0 & 0 & 1 \\
+\end{bmatrix}
+$$
+
+```
+scaling(x, y, z)
+{
+    M = identity_matrix(4);
+    M[0][0] = x;
+    M[1][1] = y;
+    M[2][2] = z;
+    return M;   
 }
 ```
