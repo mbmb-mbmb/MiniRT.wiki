@@ -83,22 +83,22 @@ $$
 
 # Matrix
 
-In this project we expect to work with square matrixes (nrows = ncols). That means all the examples here apply to that kind of matrix if not noted otherwise.
+In this project we expect to work with square matrixes (nrows = ncols) most of the time. That means all the examples here apply to that kind of matrix if not noted otherwise.
 
 ### Generating a matrix: 
 `<type> matrix[nrows][ncols]`
 
 ### Do something to a matrix:
 ```
-while(i < nrows)
+while(row < nrows)
 {
-   j = 0;
-   while(j < ncols)
+   col = 0;
+   while(col < ncols)
    {
-      M[i][j] = do_something_here;
-      ++j;
+      M[row][col] = do_something_here;
+      col++;
    }
-   i++;
+   row++;
 }
 ```
 
@@ -111,15 +111,15 @@ M_{ij} = \sum_k A_{ik} B_{kj}
 $$
 
 ```
-while(i < nrows)
+while(row < nrows)
 {
-   j = 0;
-   while(j < ncols)
+   col = 0;
+   while(col < ncols)
    {
-       M[i][j] = dot_product(A_row[i], B_col[j]);
-       j++;
+       M[row][col] = dot_product(A_row[row], B_col[col]);
+       col++;
    }
-   i++;
+   row++;
 }
 ```
 ### Identity Matrix:
@@ -137,18 +137,18 @@ $$
 $$
 
 ```
-while(i < nrows)
+while(row < nrows)
 {
-   j = 0;
-   while(j < ncols)
+   col = 0;
+   while(col < ncols)
    {
-      if (i == j)
-          M[i][j] = 1;
+      if (row == col)
+          M[row][col] = 1;
       else
-          M[i][j] = 0;
-      ++j;
+          M[row][col] = 0;
+      col++;
    }
-   i++;
+   row++;
 }
 ```
 
@@ -161,21 +161,24 @@ $$
 $$
 
 ```
-while(i < nrows)
+while(row < nrows)
 {
-   j = 0;
-   while(j < ncols)
+   col = 0;
+   while(col < ncols)
    {
-      temp = M[i][j];
-      M[i][j] = M[j][i];
-      M[j][i] = temp; 
-      ++j;
+      temp = M[row][col];
+      M[row][col] = M[col][row];
+      M[col][row] = temp; 
+      col++;
    }
-   i++;
+   row++;
 }
 ```
+## Matrix inversion
 
 we start to build up to matrix inversion from here. 
+
+[A clear explanation for determinant of a matrix](https://www.mathsisfun.com/algebra/matrix-determinant.html)
 
 ### determinant of 2x2 matrix
 
@@ -198,10 +201,10 @@ _"a matrix minus one row and one column"_
 5x5->4x4, 4x4->3x3 ...
 
 ```
-submatrix(M_in, i, j)
+submatrix(M_in, row, col)
 {
-    M.remove_row(i);
-    M.remove_col(j);
+    M.remove_row(row);
+    M.remove_col(col);
 }
 ``` 
 
@@ -210,11 +213,18 @@ submatrix(M_in, i, j)
 _"Determinant of a submatrix"_
 
 ```
-minor(A, i, j)
+minor(A, row, col)
 {
-    B = submatrix(A, i, j);
-    M = determinant(B);
+    B = submatrix(A, row, col);
+    return determinant(B);
 }
 ```
 
-[More on determinant of a matrix](https://www.mathsisfun.com/algebra/matrix-determinant.html)
+### Matrix cofactor
+
+```
+cofactor(M, row, col)
+{
+    
+}
+```
