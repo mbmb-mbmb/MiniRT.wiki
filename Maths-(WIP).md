@@ -90,15 +90,15 @@ In this project we expect to work with square matrixes (nrows = ncols) most of t
 
 ### Do something to a matrix:
 ```
-while(row < nrows)
+while(i < nrows)
 {
-   col = 0;
-   while(col < ncols)
+   j = 0;
+   while(j < ncols)
    {
-      M[row][col] = do_something_here;
-      col++;
+      M[i][j] = do_something_here;
+      j++;
    }
-   row++;
+   i++;
 }
 ```
 
@@ -111,15 +111,15 @@ M_{ij} = \sum_k A_{ik} B_{kj}
 $$
 
 ```
-while(row < nrows)
+while(i < nrows)
 {
-   col = 0;
-   while(col < ncols)
+   j = 0;
+   while(j < ncols)
    {
-       M[row][col] = dot_product(A_row[row], B_col[col]);
-       col++;
+       M[i][j] = dot_product(A_row[i], B_col[j]);
+       j++;
    }
-   row++;
+   i++;
 }
 ```
 ### Identity Matrix:
@@ -137,18 +137,18 @@ $$
 $$
 
 ```
-while(row < nrows)
+while(i < nrows)
 {
-   col = 0;
-   while(col < ncols)
+   j = 0;
+   while(j < ncols)
    {
-      if (row == col)
-          M[row][col] = 1;
+      if (i == j)
+          M[i][j] = 1;
       else
-          M[row][col] = 0;
-      col++;
+          M[i][j] = 0;
+      j++;
    }
-   row++;
+   i++;
 }
 ```
 
@@ -161,17 +161,17 @@ $$
 $$
 
 ```
-while(row < nrows)
+while(i < nrows)
 {
-   col = 0;
-   while(col < ncols)
+   j = 0;
+   while(j < ncols)
    {
-      temp = M[row][col];
-      M[row][col] = M[col][row];
-      M[col][row] = temp; 
-      col++;
+      temp = M[i][j];
+      M[i][j] = M[j][i];
+      M[j][i] = temp; 
+      j++;
    }
-   row++;
+   i++;
 }
 ```
 ## Matrix inversion
@@ -201,10 +201,10 @@ _"a matrix minus one row and one column"_
 5x5->4x4, 4x4->3x3 ...
 
 ```
-submatrix(M_in, row, col)
+submatrix(M, i, j)
 {
-    M.remove_row(row);
-    M.remove_col(col);
+    M.remove_row(i);
+    M.remove_col(j);
 }
 ``` 
 
@@ -213,18 +213,40 @@ submatrix(M_in, row, col)
 _"Determinant of a submatrix"_
 
 ```
-minor(A, row, col)
+minor(A, i, j)
 {
-    B = submatrix(A, row, col);
+    B = submatrix(A, i, j);
     return determinant(B);
 }
 ```
 
 ### Matrix cofactor
 
+_"A number obtained when the minor M_ij of the element a_ij is multiplied by the (-1)^i+j."_
+
+_"Now we can compute the determinant of a larger matrix. And adjugate and inverse."_
+
+
 ```
-cofactor(M, row, col)
+single_cofactor(M, i, j)
 {
-    
+    M_sub = submatrix(M. i, j):
+    minor = determinant(M_sub);
+    sign = if (i + j % 2 == 0) then +1 else -1;
+    return minor * sign;
+}
+```
+
+```
+cofactor_matrix(M)
+while(i < nrows)
+{
+   j = 0;
+   while(j < ncols)
+   {
+       M_out[i][j] = single_cofactor(M, i, j);
+       j++;
+   }
+   i++;
 }
 ```
