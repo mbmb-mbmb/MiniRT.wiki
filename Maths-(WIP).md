@@ -317,7 +317,7 @@ _“if you multiply some matrix A by another matrix B, producing C, you can mult
 
 # Matrix Transformations
 
-### Translation
+### Translation:
 
 $$
 \begin{bmatrix}
@@ -339,7 +339,7 @@ translation(x, y, z)
 }
 ```
 
-### Scaling
+### Scaling:
 
 $$
 \begin{bmatrix}
@@ -361,7 +361,7 @@ scaling(x, y, z)
 }
 ```
 
-### Rotation
+### Rotation:
 
 
 One rotation is $$360^\circ\$$ or $$2\pi\$$ radians.
