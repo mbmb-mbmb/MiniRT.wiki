@@ -315,4 +315,26 @@ while(i < nrows)
 ```
 _“if you multiply some matrix A by another matrix B, producing C, you can multiply C by the inverse of B to get A again.”_
 
-# Matrix Trasnformations
+# Matrix Transformations
+
+### Translation
+
+$$
+\begin{bmatrix}
+1 & 0 & 0 & x \\
+0 & 1 & 0 & y \\
+0 & 0 & 1 & z \\
+0 & 0 & 0 & 1 \\
+\end{bmatrix}
+$$
+
+```
+translation(x, y, z)
+{
+    M = identity_matrix(4);
+    M[0][3] = x;
+    M[1][3] = y;
+    M[2][3] = z;
+    return M;
+}
+```
