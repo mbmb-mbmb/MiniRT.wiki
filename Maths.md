@@ -404,3 +404,29 @@ $$
 $$
 R = Rz * Ry * Rx;
 $$
+
+```
+rotate(M_in, x, y, x)
+{
+    Mx = identity_matrix(4);
+    Mx[][] = ;
+    Mx[][] = ;
+    Mx[][] = ;    
+    Mx[][] = ;
+
+    Mx = identity_matrix(4);
+    My[][] = ;
+    My[][] = ;
+    My[][] = ;    
+    My[][] = ;
+
+    Mx = identity_matrix(4);
+    Mz[][] = ;
+    Mz[][] = ;
+    Mz[][] = ;    
+    Mz[][] = ;
+
+    M_xyz = matrix_mult(Mz, matrix_mult(My, Mx));
+    M_out = matrix_mult(M_in, M_xyz)
+}
+```
