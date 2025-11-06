@@ -226,6 +226,9 @@ _"A number obtained when the minor M_ij of the element a_ij is multiplied by the
 
 _"Now we can compute the determinant of a larger matrix. And adjugate and inverse."_
 
+$$
+\mathbf{C_ij} = (-1)^{i+j} \times det(M_{ij})
+$$
 
 ```
 single_cofactor(M, i, j)
@@ -233,13 +236,11 @@ single_cofactor(M, i, j)
     M_sub = submatrix(M. i, j):
     minor = determinant2x2(M_sub);
     sign = if (i + j % 2 == 0) true +1 false -1;
-    return minor * sign;
+    C = minor * sign;
 }
 ```
-
-```
 ### cofactor_matrix
-
+```
 while(i < nrows)
 {
    j = 0;
@@ -254,7 +255,7 @@ while(i < nrows)
 
 ### determinant of any dimension
 
-_"we go from larger dimensions to 2x2 matrix and solve determinant of that. We do this to all cells"_
+_"we go from larger dimensions to 2x2 matrix and solve determinant of that. Repeat to all cells."_
 
 ```
 determinant(M, dim)
@@ -277,5 +278,39 @@ determinant(M, dim)
 
 ```
 
+### is matrix invertible
+```
+if (determinant(M) != 0) then M is invertible;
+```
 
+### matrix inversion
 
+steps:
+
+is_invertible(M_in);
+
+C = cofactor_matrix(M_in);
+
+T = transpose(C);
+
+D = determinant(M_in);
+
+M_out = T / D;
+
+```
+
+if (determinand(M) != 0) proceed;
+
+while(i < nrows)
+{
+   j = 0;
+   while(j < ncols)
+   {
+      c = cofactor(M_in, i, j);
+      M_out[j][i] = c / determinant(M_in);
+      j++;
+   }
+   i++;
+}
+```
+_“if you multiply some matrix A by another matrix B, producing C, you can multiply C by the inverse of B to get A again.”_
