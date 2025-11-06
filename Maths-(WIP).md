@@ -83,6 +83,8 @@ $$
 
 # Matrix
 
+In this project we expect to work with square matrixes (nrows = ncols). That means all the examples here apply to that kind of matrix if not noted otherwise.
+
 ### Generating a matrix: 
 `<type> matrix[nrows][ncols]`
 
@@ -173,7 +175,7 @@ while(i < nrows)
 }
 ```
 
-### Matrix Inverse
+we start to build up to matrix inversion from here. 
 
 ### determinant of 2x2 matrix
 
@@ -191,14 +193,28 @@ M[0][0] * M[1][1] - M[0][1] * M[1][0]
 
 ### submatrix
 
-_"a matrix minus a row and a column"_
+_"a matrix minus one row and one column"_
+
 5x5->4x4, 4x4->3x3 ...
 
 ```
-submatrix(M, i, j)
+submatrix(M_in, i, j)
 {
     M.remove_row(i);
     M.remove_col(j);
 }
 ``` 
 
+### Minor of a 3x3 matrix
+
+_"Determinant of a submatrix"_
+
+```
+minor(A, i, j)
+{
+    B = submatrix(A, i, j);
+    M = determinant(B);
+}
+```
+
+[More on determinant of a matrix](https://www.mathsisfun.com/algebra/matrix-determinant.html)
