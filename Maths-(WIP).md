@@ -180,7 +180,7 @@ we start to build up to matrix inversion from here.
 
 [A clear explanation for determinant of a matrix](https://www.mathsisfun.com/algebra/matrix-determinant.html)
 
-### determinant of 2x2 matrix
+### determinant of 2x2 matrix:
 
 $$
 \begin{bmatrix}
@@ -194,7 +194,7 @@ $$
 determinant2x2(M) = M[0][0] * M[1][1] - M[0][1] * M[1][0]
 ```
 
-### submatrix
+### submatrix:
 
 _"a matrix minus one row and one column"_
 
@@ -208,7 +208,7 @@ submatrix(M, i, j)
 }
 ``` 
 
-### Minor of a 3x3 matrix
+### Minor of a 3x3 matrix:
 
 _"Determinant of a submatrix"_
 
@@ -220,7 +220,7 @@ minor(A, i, j)
 }
 ```
 
-### Matrix cofactor
+### Matrix cofactor:
 
 _"A number obtained when the minor M_ij of the element a_ij is multiplied by the (-1)^i+j."_
 
@@ -239,7 +239,7 @@ single_cofactor(M, i, j)
     C = minor * sign;
 }
 ```
-### cofactor_matrix
+### cofactor_matrix:
 ```
 while(i < nrows)
 {
@@ -253,7 +253,7 @@ while(i < nrows)
 }
 ```
 
-### determinant of any dimension
+### determinant of any dimension:
 
 _"we go from larger dimensions to 2x2 matrix and solve determinant of that. Repeat to all cells."_
 
@@ -278,12 +278,12 @@ determinant(M, dim)
 
 ```
 
-### is matrix invertible
+### is matrix invertible:
 ```
 if (determinant(M) != 0) then M is invertible;
 ```
 
-### matrix inversion
+### matrix inversion:
 
 steps:
 
