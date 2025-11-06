@@ -191,7 +191,7 @@ c & d \\
 $$
 
 ```
-M[0][0] * M[1][1] - M[0][1] * M[1][0]
+determinant2x2(M) = M[0][0] * M[1][1] - M[0][1] * M[1][0]
 ```
 
 ### submatrix
@@ -216,7 +216,7 @@ _"Determinant of a submatrix"_
 minor(A, i, j)
 {
     B = submatrix(A, i, j);
-    return determinant(B);
+    return determinant2x2(B);
 }
 ```
 
@@ -231,14 +231,15 @@ _"Now we can compute the determinant of a larger matrix. And adjugate and invers
 single_cofactor(M, i, j)
 {
     M_sub = submatrix(M. i, j):
-    minor = determinant(M_sub);
-    sign = if (i + j % 2 == 0) then +1 else -1;
+    minor = determinant2x2(M_sub);
+    sign = if (i + j % 2 == 0) true +1 false -1;
     return minor * sign;
 }
 ```
 
 ```
-cofactor_matrix(M)
+### cofactor_matrix
+
 while(i < nrows)
 {
    j = 0;
@@ -250,3 +251,31 @@ while(i < nrows)
    i++;
 }
 ```
+
+### determinant of any dimension
+
+_"we go from larger dimensions to 2x2 matrix and solve determinant of that. We do this to all cells"_
+
+```
+determinant(M, dim)
+{
+    if dim == 1
+        return M[0][0];
+    if dim == 2
+        return M[0][0] * M[1][1] - M[0][1] * M[1][0];
+
+    while (j < dim)
+    {
+        M_sub = submatrix(M, i, j);
+        minor = determinant(M_sub, dim - 1);
+        sign = if ((i + j) % 2 == 0) true +1 false -1;
+        det += sign * M[i][j] * minor;
+        j++;
+    }
+    return det;
+}
+
+```
+
+
+
