@@ -491,6 +491,10 @@ intesections[1] = (-b + sqrt(ray_sphere_discriminant)) / (2 * a), object.SPHERE;
 ```
 transform_ray(ray, M)
 {
-    
+    ray_out.origin = mult_matrix(M, ray.origin);
+    ray_out.direction = mult_matrix(M, ray.direction);
+    ray_out.origin.w = POINT;
+    ray_out.direction.w = VECTOR;
+    return (ray_out);
 }
 ```
