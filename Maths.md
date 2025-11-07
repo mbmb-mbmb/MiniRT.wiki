@@ -460,12 +460,15 @@ skew(M, xy, xz, yx, yz, zx, zy)
 # Ray and sphere intersection
 
 ```
-ray = origin(point_xyz), direction(vector_xyz)
+ray = origin(point_xyz), direction(vector_xyz);
+```
+```
 position(ray, dist)
 {
     vector_add(origin, direction) * dist;
 }
-
+```
+```
 ray_sphere_discriminant(ray, sphere)
 {
     offset = ray.origin - sphere.center;
@@ -474,4 +477,11 @@ ray_sphere_discriminant(ray, sphere)
     c = dot(offset, offset) - sphere.radius^2;
     return b^2 - 4 * a * c;
 }
+
+if (ray_sphere_discriminant < 0) no intersections;
+```
+Intersections (points on the ray-vector) in increasing order:
+```
+intesections[0] = (-b - sqrt(ray_sphere_discriminant)) / (2 * a)
+intesections[1] = (-b + sqrt(ray_sphere_discriminant)) / (2 * a)
 ```
