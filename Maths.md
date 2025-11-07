@@ -465,4 +465,9 @@ position(ray, dist)
 {
     vector_add(origin, direction) * dist;
 }
+
+intersect(object, ray)
+{
+    
+}
 ```
