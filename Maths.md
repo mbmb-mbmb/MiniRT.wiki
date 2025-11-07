@@ -406,27 +406,55 @@ R = Rz * Ry * Rx;
 $$
 
 ```
-rotate(M_in, x, y, x)
+rotate(M_in, x, y, z)
 {
     Mx = identity_matrix(4);
-    Mx[][] = ;
-    Mx[][] = ;
-    Mx[][] = ;    
-    Mx[][] = ;
+    Mx[1][1] = cos(x);
+    Mx[2][1] = -sin(x);
+    Mx[1][2] = sin(x);    
+    Mx[2][2] = cos(x);
 
-    Mx = identity_matrix(4);
-    My[][] = ;
-    My[][] = ;
-    My[][] = ;    
-    My[][] = ;
+    My = identity_matrix(4);
+    My[0][0] = cos(y);
+    My[0][2] = sin(y);
+    My[2][0] = -sin(y);    
+    My[2][2] = cos(y);
 
-    Mx = identity_matrix(4);
-    Mz[][] = ;
-    Mz[][] = ;
-    Mz[][] = ;    
-    Mz[][] = ;
+    Mz = identity_matrix(4);
+    Mz[0][0] = cos(z);
+    Mz[0][1] = -sin(z);
+    Mz[1][0] = sin(z);    
+    Mz[1][1] = cos(z);
 
     M_xyz = matrix_mult(Mz, matrix_mult(My, Mx));
     M_out = matrix_mult(M_in, M_xyz)
+}
+```
+
+### Skew (shearing)
+
+_"Changing a value of a component in relation to other values"_
+
+$$
+Skew(x_y, x_z, u_x, y_z, z_x, z_y) = 
+\begin{bmatrix}
+1  & x_y & x_z & 0 \\
+y_x & 1 & y_z & 0 \\
+z_x & z_y & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+\end{bmatrix}
+$$
+
+```
+skew(M, xy, xz, yx, yz, zx, zy)
+{
+    S = identity_matrix(4);
+    S[0][1] = xy;
+    S[0][2] = xz;
+    S[1][0] = yx;
+    S[1][2] = yz;
+    S[2][0] = zx;
+    S[2][1] = zy;
+    return matrix_mult(M, S);   
 }
 ```
