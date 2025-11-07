@@ -196,9 +196,7 @@ determinant2x2(M) = M[0][0] * M[1][1] - M[0][1] * M[1][0]
 
 ### submatrix:
 
-_"a matrix minus one row and one column"_
-
-5x5->4x4, 4x4->3x3 ...
+_"a matrix minus one row and one column. 5x5->4x4, 4x4->3x3 ..."_
 
 ```
 submatrix(M, i, j)
