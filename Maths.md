@@ -480,8 +480,8 @@ ray_sphere_discriminant(ray, sphere)
 
 if (ray_sphere_discriminant < 0) no intersections;
 ```
-Intersections (points on the ray-vector) in increasing order:
+Intersections (points on the ray-vector) in increasing order, first non-negative being a 'hit' - pretty much the one we are interested in:
 ```
-intesections[0] = (-b - sqrt(ray_sphere_discriminant)) / (2 * a)
-intesections[1] = (-b + sqrt(ray_sphere_discriminant)) / (2 * a)
+intesections[0] = (-b - sqrt(ray_sphere_discriminant)) / (2 * a), type.SPHERE;
+intesections[1] = (-b + sqrt(ray_sphere_discriminant)) / (2 * a), type.SPHERE;
 ```
