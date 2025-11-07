@@ -18,7 +18,7 @@ $$
 `vec_a + vec_b = (a.x + b.x, a.y + ...)`
 
 ### Vector Negative: 
-`-x, -y, -z, -w`
+`-x, -y, -z`
 
 ### Vector Magnitude (length):
 
@@ -83,7 +83,7 @@ $$
 
 # Matrix
 
-In this project we expect to work with square matrixes (nrows = ncols) most of the time. That means all the examples here apply to that kind of matrix if not noted otherwise.
+In this project we expect to work with square matrices (nrows = ncols) most of the time. That means all the examples here apply to that kind of matrix if not noted otherwise.
 
 ### Generating a matrix: 
 `<type> matrix[nrows][ncols]`
@@ -297,7 +297,7 @@ M_out = T / D;
 
 ```
 
-if (determinand(M) == 0) fail;
+if (determinant(M) == 0) fail;
 
 while(i < nrows)
 {
@@ -479,6 +479,7 @@ ray_sphere_discriminant(ray, sphere)
 }
 
 if (ray_sphere_discriminant < 0) no intersections;
+if (ray_sphere_discriminant == 0) tangent;
 ```
 Intersections (points on the ray-vector) in increasing order, first non-negative being a 'hit' - pretty much the one we are interested in:
 ```
