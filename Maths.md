@@ -27,7 +27,7 @@ $$
 $$
 
 
-`abs(sqrt(x^2 + y^2 + z^2))`
+`sqrt(x^2 + y^2 + z^2)`
 
 ### Vector Normalisation:
 _"Normalising makes your vector exactly one unit long — same direction, fixed length"_
@@ -239,7 +239,7 @@ single_cofactor(M, i, j)
     C = minor * sign;
 }
 ```
-### cofactor_matrix:
+### cofactor matrix:
 ```
 while(i < nrows)
 {
@@ -299,7 +299,7 @@ M_out = T / D;
 
 ```
 
-if (determinand(M) != 0) proceed;
+if (determinand(M) == 0) fail;
 
 while(i < nrows)
 {
