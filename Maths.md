@@ -456,3 +456,13 @@ skew(M, xy, xz, yx, yz, zx, zy)
     return matrix_mult(M, S);   
 }
 ```
+
+# Rays and intersections
+
+```
+ray = origin(point_xyz), direction(vector_xyz)
+position(ray, dist)
+{
+    vector_add(origin, direction) * dist;
+}
+```
