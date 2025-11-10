@@ -462,12 +462,19 @@ skew(M, xy, xz, yx, yz, zx, zy)
 ```
 ray = origin(point_xyz), direction(vector_xyz);
 ```
+
+_“Move along the ray by a chosen distance.”_
+
 ```
 position(ray, dist)
 {
     vector_add(origin, direction) * dist;
 }
 ```
+### Discriminant:
+
+_“A collision detector for rays and objects.”_
+
 ```
 ray_sphere_discriminant(ray, sphere)
 {
@@ -489,8 +496,10 @@ intesections[1] = (-b + sqrt(ray_sphere_discriminant)) / (2 * a), object.SPHERE;
 
 ### transforming rays and spheres 
 
+_“Transform both origin and direction — origin gets translation, direction doesn’t. One gets moved, one rotated.”_
+
 ```
-transform_ray(ray, M)
+transform(ray, M)
 {
     ray_out.origin = mult_matrix(M, ray.origin);
     ray_out.direction = mult_matrix(M, ray.direction);
