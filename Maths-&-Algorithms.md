@@ -4,7 +4,7 @@ This is a collection of the maths we think we might need for this project. We ar
 
 # Vector
 
-### Vector Addition: 
+### Vector Addition
 
 $$
 \mathbf{a} + \mathbf{b} = 
@@ -17,19 +17,19 @@ $$
 
 `vec_a + vec_b = (a.x + b.x, a.y + ...)`
 
-### Vector Negative: 
-`-x, -y, -z`
+### Vector Negative
+`-v.x, -v.y, -v.z`
 
-### Vector Magnitude (length):
+### Vector Magnitude (length)
 
 $$
 |\mathbf{v}| = \sqrt{v_x^2 + v_y^2 + v_z^2}
 $$
 
 
-`sqrt(x^2 + y^2 + z^2)`
+`sqrt(v.x^2 + v.y^2 + v.z^2)`
 
-### Vector Normalisation:
+### Vector Normalisation
 _"Normalising makes your vector exactly one unit long — same direction, fixed length"_
 
 $$
@@ -43,7 +43,7 @@ $$
 
 `(v.x / magnitude(v), v.y / magnitude(v) ... )`
 
-### Vector Dot product:
+### Vector Dot product
 _"Where are the vectors pointing in relation to each other"_
 
 $$
@@ -60,7 +60,7 @@ with normalised vectors
 
 `dot_p = 0` perpendicular vectors
 
-### Vector cross product:
+### Vector cross product
 
 _"a new vector perpendicular to the originals"_
 
@@ -80,15 +80,14 @@ $$
 ```
 
 
-
 # Matrix
 
 In this project we expect to work with square matrices (nrows = ncols) most of the time. That means all the examples here apply to that kind of matrix if not noted otherwise.
 
-### Generating a matrix: 
+### Generating a matrix
 `<type> matrix[nrows][ncols]`
 
-### Do something to a matrix:
+### Do something to a matrix
 ```
 while(i < nrows)
 {
@@ -102,7 +101,7 @@ while(i < nrows)
 }
 ```
 
-### Matrix multiplication:
+### Matrix multiplication
 
 _"a grid of dot products"_
 
@@ -122,9 +121,9 @@ while(i < nrows)
    i++;
 }
 ```
-### Identity Matrix:
+### Identity Matrix
 
-_"ones on the diagonal. Zeros everywhere else"_
+_"Ones on the diagonal. Zeros everywhere else."_
 
 $$
 \begin{bmatrix}
@@ -152,9 +151,9 @@ while(i < nrows)
 }
 ```
 
-### Matrix Transpose:
+### Matrix Transpose
 
-_"Rows to columns, columns to rows"_
+_"Rows to columns, columns to rows."_
 
 $$
 (A^T)_{ij} = A_{ji}
@@ -180,7 +179,7 @@ we start to build up to matrix inversion from here.
 
 [A clear explanation for determinant of a matrix](https://www.mathsisfun.com/algebra/matrix-determinant.html)
 
-### determinant of 2x2 matrix:
+### determinant of 2x2 matrix
 
 $$
 \begin{bmatrix}
@@ -194,7 +193,7 @@ $$
 determinant2x2(M) = M[0][0] * M[1][1] - M[0][1] * M[1][0]
 ```
 
-### submatrix:
+### submatrix
 
 _"a matrix minus one row and one column. 5x5->4x4, 4x4->3x3 ..."_
 
@@ -206,7 +205,7 @@ submatrix(M, i, j)
 }
 ``` 
 
-### Minor of a 3x3 matrix:
+### Minor of a 3x3 matrix
 
 _"Determinant of a submatrix"_
 
@@ -218,9 +217,9 @@ minor(A, i, j)
 }
 ```
 
-### Matrix cofactor:
+### Matrix cofactor
 
-_"A number obtained when the minor M_ij of the element a_ij is multiplied by the (-1)^i+j."_
+_"A number obtained when the minor_ $M_{ij}$ _of the element_ $a_{ij}$ _is multiplied by_ $(-1)^{i+j}$ _."_
 
 _"Now we can compute the determinant of a larger matrix. And adjugate and inverse."_
 
@@ -237,7 +236,7 @@ single_cofactor(M, i, j)
     C = minor * sign;
 }
 ```
-### cofactor matrix:
+### cofactor matrix
 ```
 while(i < nrows)
 {
@@ -251,7 +250,7 @@ while(i < nrows)
 }
 ```
 
-### determinant of any dimension:
+### determinant of any dimension
 
 _"we go from larger dimensions to 2x2 matrix and solve determinant of that. Repeat to all cells."_
 
@@ -276,12 +275,12 @@ determinant(M, dim)
 
 ```
 
-### is matrix invertible:
+### is matrix invertible
 ```
 if (determinant(M) != 0) then M is invertible;
 ```
 
-### matrix inversion:
+### matrix inversion
 
 steps:
 
@@ -315,7 +314,7 @@ _“if you multiply some matrix A by another matrix B, producing C, you can mult
 
 # Matrix Transformations
 
-### Translation:
+### Translation
 
 $$
 \begin{bmatrix}
@@ -337,7 +336,7 @@ translation(x, y, z)
 }
 ```
 
-### Scaling:
+### Scaling
 
 $$
 \begin{bmatrix}
@@ -359,8 +358,7 @@ scaling(x, y, z)
 }
 ```
 
-### Rotation:
-
+### Rotation
 
 One rotation is $$360^\circ\$$ or $$2\pi\$$ radians.
 
@@ -471,7 +469,7 @@ position(ray, dist)
     vector_add(origin, direction) * dist;
 }
 ```
-### Discriminant:
+### Discriminant
 
 _“A collision detector for rays and objects.”_
 
@@ -577,30 +575,36 @@ transform(ray, M)
 ```
 
 ### Projecting a sphere to a rectangular canvas
+
+_"We use the wall to aim the rays and map the result to canvas."_
+
+For each canvas (the output image) pixel (x, y)
+* Compute corresponding point on the wall in world space
+* Cast ray from camera through that wall point
+* If ray hits objects assign color
+* Write color to canvas pixel (x, y)
+
 ```
 pixel_size = wall_size / canvas_pixels;
 half = wall_size / 2;
 
-y = 0;
-while (y < canvas_size)
+while (canvas_y < canvas_size)
 {
-    world_y = half - pixel_size * y;
+    world_y = half - pixel_size * canvas_y;
     x = 0;
-    while (x < canvas_size)
+    while (canvas_x < canvas_size)
     {
-        world_x = -half + pixel_size * x;
-        point_canvas = point(world_x, world_y, wall_z);
-        ray_dir = normalize(subtract_tuple(point_on_wall, ray_origin));
-        ray = ray(ray_origin, ray_dir);
-        //
-        intersections = intersect(shape, ray);
+        world_x = -half + pixel_size * canvas_x;
+        point_on_wall = point(world_x, world_y, dist_cam_wall);
+        ray_dir = normalize(subtract_tuple(point_on_wall, camera.location));
+        intersections = intersect(shape, ray(camera.location, ray_dir));
         if (hit(intersections))
-            write_pixel(canvas, x, y, red);
+            write_pixel(canvas_x, canvas_y, red);
         else
-            write_pixel(canvas, x, y, black);
-        x++;
+            write_pixel(canvas_x, canvas_y, black);
+        canvas_x++;
     }
-    y++;
+    canvas_y++;
 }
 ```
 
