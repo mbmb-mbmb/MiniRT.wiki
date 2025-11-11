@@ -488,15 +488,84 @@ ray_sphere_discriminant(ray, sphere)
 if (ray_sphere_discriminant < 0) no intersections;
 if (ray_sphere_discriminant == 0) tangent;
 ```
-Intersections (points on the ray-vector) in increasing order, first non-negative being a 'hit' - pretty much the one we are interested in:
+
+### intersect
+
+_"Intersections (points on the ray-vector) in increasing order."_
+
+First line in the pseudocode transforms from _world space (scene)_ to _object space (local space)_. From here we stay in the object space.
+
 ```
-intesections[0] = (-b - sqrt(ray_sphere_discriminant)) / (2 * a), object.SPHERE;
-intesections[1] = (-b + sqrt(ray_sphere_discriminant)) / (2 * a), object.SPHERE;
+intersect(shape, ray)
+{
+    ray_local = transform(ray, shape.inverse);
+    disc = ray_sphere_discriminant(ray_local, shape.canonical);
+    oc = subtract_tuple(ray_local.origin, shape.canonical.center);
+    a = dot_product(ray_local.direction, ray_local.direction);
+    b = 2 * dot_product(ray_local.direction, oc);
+    
+    intersections[0] = (-b - sqrt(disc)) / (2 * a);
+    intersections[1] = (-b + sqrt(disc)) / (2 * a);
+    
+    return intersections;
+}
+
 ```
+
+### hit
+
+_"The first non-negative intersection is the 'hit' - pretty much the one we are interested in most cases."_ 
+
+```
+hit(intersections)
+{
+    while (intersections[i])
+    {
+        if (intersections[i] > 0)
+            hit = intersection[i];
+    }
+}
+```
+
+
+### A Note About Coordinate Spaces
+
+In this project, we operate in three distinct coordinate spaces:
+* **Object space** – each 3D object’s local coordinate system
+* **World space** – the global scene where all objects are placed relative to each other
+* **Canvas space** – the 2D projection plane (e.g., the rendered image or viewport)
+
+**Placing Objects in the Scene**
+
+Imagine a scene containing a sphere on the left and a cone on the right. To position them in world space, we apply transformations:
+* for the sphere apply a translation of (-5, 0, 0) to move it 5 units left of the world origin _"from object space to world space"_.
+* for cone apply a translation of (5, 0, 0) to move it 5 units right of the world origin.
+
+In **object space**, each object is still centered around their respective origins (0, 0, 0). We can perform operations like scaling or rotation there before applying transformations to move them into world space.
+
+**Projecting the Scene to the Canvas**
+
+To render the scene, we cast rays from the camera through each pixel on the canvas and test for intersections with objects. We do parts of that operation in all three domains. The process can be broken down into three main steps:
+
+**1. Transform the ray into object space**
+* The ray is defined in world space (from the camera through a canvas pixel).
+* Each object has a transformation matrix (translation, rotation, scaling) that places it in world space.
+* Apply the inverse of that matrix to transform the ray into the object’s local coordinate system. _"Instead of transforming the object, we transform the ray."_
+
+**2. Perform the intersection test in object space**
+* Intersection math is simpler when objects are in their _canonical form_ (the simplest standard form. Usually 0, 0, 0).
+* Compute the intersection of the transformed ray with the local geometry.
+* This yields intersection distances (t values) in object space.
+
+**3. Transform intersection points back to world space (if needed)**
+* If world-space positions are required (for lighting, shadows, or shading), use the object’s transformation matrix to map intersection points back to world space.
+* If you only need the t values (e.g., to find the closest hit), you can skip this step.
+
 
 ### transforming rays and spheres 
 
 _“Transform both origin and direction — origin gets translation, direction doesn’t. One gets moved, one rotated.”_
+
 
 ```
 transform(ray, M)
@@ -506,3 +575,33 @@ transform(ray, M)
     return (ray_out);
 }
 ```
+
+### Projecting a sphere to a rectangular canvas
+```
+pixel_size = wall_size / canvas_pixels;
+half = wall_size / 2;
+
+y = 0;
+while (y < canvas_size)
+{
+    world_y = half - pixel_size * y;
+    x = 0;
+    while (x < canvas_size)
+    {
+        world_x = -half + pixel_size * x;
+        point_canvas = point(world_x, world_y, wall_z);
+        ray_dir = normalize(subtract_tuple(point_on_wall, ray_origin));
+        ray = ray(ray_origin, ray_dir);
+        //
+        intersections = intersect(shape, ray);
+        if (hit(intersections))
+            write_pixel(canvas, x, y, red);
+        else
+            write_pixel(canvas, x, y, black);
+        x++;
+    }
+    y++;
+}
+```
+
+
