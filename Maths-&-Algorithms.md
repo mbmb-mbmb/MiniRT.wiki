@@ -82,7 +82,7 @@ $$
 
 # Matrix
 
-In this project we expect to work with square matrices (nrows = ncols) most of the time. That means all the examples here apply to that kind of matrix if not noted otherwise.
+In this project we expect to work with square matrices (nrows = ncols) most of the time. That means all the examples here apply to that kind of matrix.
 
 ### Generating a matrix
 `<type> matrix[nrows][ncols]`
@@ -177,9 +177,9 @@ while(i < nrows)
 
 we start to build up to matrix inversion from here. 
 
-[A clear explanation for determinant of a matrix](https://www.mathsisfun.com/algebra/matrix-determinant.html)
-
 ### determinant of 2x2 matrix
+
+[A clear explanation for determinant of a matrix](https://www.mathsisfun.com/algebra/matrix-determinant.html)
 
 $$
 \begin{bmatrix}
@@ -473,16 +473,23 @@ position(ray, dist)
 
 _“A collision detector for rays and objects.”_
 
+$$
+\Delta = b^2 -4ac
+$$
+
+$$
+t = \frac{- b \pm \sqrt\Delta}{2a}
+$$
+
 ```
 ray_sphere_discriminant(ray, sphere)
 {
-    offset = ray.origin - sphere.center;
+    oc = ray.origin - sphere.center;
     a = dot(ray.direction, ray.direction);
-    b = 2 * dot(ray.direction, offset);
+    b = 2 * dot(ray.direction, oc);
     c = dot(offset, offset) - sphere.radius^2;
     return b^2 - 4 * a * c;
 }
-
 if (ray_sphere_discriminant < 0) no intersections;
 if (ray_sphere_discriminant == 0) tangent;
 ```
