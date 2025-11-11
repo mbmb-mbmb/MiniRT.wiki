@@ -478,7 +478,7 @@ $$
 $$
 
 $$
-t = \frac{- b \pm \sqrt\Delta}{2a}
+dist = \frac{- b \pm \sqrt\Delta}{2a}
 $$
 
 ```
