@@ -477,10 +477,6 @@ $$
 \Delta = b^2 -4ac
 $$
 
-$$
-dist = \frac{- b \pm \sqrt\Delta}{2a}
-$$
-
 ```
 ray_sphere_discriminant(ray, sphere)
 {
