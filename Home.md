@@ -6,4 +6,4 @@ miniRT
 
 [raytracing in one weekend series](https://raytracing.github.io/)
 
-[Maths](https://github.com/mbmb-mbmb/MiniRT/wiki/Maths-(WIP))
+[Maths & Algorithms](https://github.com/mbmb-mbmb/MiniRT/wiki/Maths-&-Algorithms)
