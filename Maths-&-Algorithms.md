@@ -262,11 +262,11 @@ determinant(M, dim)
     if dim == 2
         return M[0][0] * M[1][1] - M[0][1] * M[1][0];
 
-    while (j < dim)
+    while (col < dim)
     {
-        M_sub = submatrix(M, i, j);
-        minor = determinant(M_sub, dim - 1);
+        M_sub = submatrix(M, 0, col, dim - 1);
         sign = if ((i + j) % 2 == 0) true +1 false -1;
+        det_temp = determinant(M_sub, din - 1);
         det += sign * M[i][j] * minor;
         j++;
     }
