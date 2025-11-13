@@ -265,10 +265,10 @@ determinant(M, dim)
     while (col < dim)
     {
         M_sub = submatrix(M, 0, col, dim - 1);
-        sign = if ((i + j) % 2 == 0) true +1 false -1;
+        sign = if ((0 + col) % 2 == 0) true +1 false -1;
         det_temp = determinant(M_sub, din - 1);
-        det += sign * M[i][j] * minor;
-        j++;
+        det += sign * M[0][col] * det_temp;
+        col++;
     }
     return det;
 }
