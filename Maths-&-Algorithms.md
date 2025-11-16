@@ -483,7 +483,7 @@ ray_sphere_discriminant(ray, sphere)
     oc = ray.origin - sphere.center;
     a = dot(ray.direction, ray.direction);
     b = 2 * dot(ray.direction, oc);
-    c = dot(offset, offset) - sphere.radius^2;
+    c = dot(oc, oc) - sphere.radius^2;
     return b^2 - 4 * a * c;
 }
 if (ray_sphere_discriminant < 0) no intersections;
