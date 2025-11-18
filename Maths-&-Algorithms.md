@@ -594,7 +594,7 @@ half = wall_size / 2;
 while (canvas_y < canvas_size)
 {
     world_y = half - pixel_size * canvas_y;
-    x = 0;
+    x_canvas = 0;
     while (canvas_x < canvas_size)
     {
         world_x = -half + pixel_size * canvas_x;
