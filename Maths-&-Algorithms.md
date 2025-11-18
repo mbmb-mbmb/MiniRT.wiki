@@ -590,11 +590,12 @@ For each canvas (the output image) pixel (x, y)
 ```
 pixel_size = wall_size / canvas_pixels;
 half = wall_size / 2;
+canvas_y = 0;
 
 while (canvas_y < canvas_size)
 {
     world_y = half - pixel_size * canvas_y;
-    x_canvas = 0;
+    canvas_x = 0;
     while (canvas_x < canvas_size)
     {
         world_x = -half + pixel_size * canvas_x;
