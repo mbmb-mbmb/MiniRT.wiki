@@ -535,6 +535,7 @@ In this project, we operate in three distinct coordinate spaces:
 * **Object space** – each 3D object’s local coordinate system
 * **World space** – the global scene where all objects are placed relative to each other
 * **Canvas space** – the 2D projection plane (e.g., the rendered image or viewport)
+* **View plane space** – 2D continuous plane in world space where rays intersect before intersecting objects
 
 **Placing Objects in the Scene**
 
@@ -546,7 +547,13 @@ In **object space**, each object is still centered around their respective origi
 
 **Projecting the Scene to the Canvas**
 
-To render the scene, we cast rays from the camera through each pixel on the canvas and test for intersections with objects. We do parts of that operation in all three domains. The process can be broken down into three main steps:
+To render the scene, we cast rays from the camera through each pixel on the canvas and test for intersections with objects. We do parts of that operation in all four domains. The process can be broken down into three main steps:
+
+
+**0. Generate rays from canvas pixels through the view plane**
+* Start with discrete pixel coordinates on the canvas.
+* Map each pixel to a continuous point on the view plane in world space. The view plane is a 2D plane positioned at a fixed distance in front of the camera.
+* Compute the direction vector of the ray originating at the camera position and passing through the mapped point on the view plane. Normalize this direction.
 
 **1. Transform the ray into object space**
 * The ray is defined in world space (from the camera through a canvas pixel).
