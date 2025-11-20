@@ -31,6 +31,7 @@ $$
 
 ### Vector Normalisation
 _"Normalising makes your vector exactly one unit long — same direction, fixed length"_
+_When we are only interested in the directions of vectors ex. normals. If we do not normalize normals, massive surfaces would be brighter after doing the ray casting math for colors_
 
 $$
 \hat{\mathbf{v}} = \frac{\mathbf{v}}{|\mathbf{v}|} = 
@@ -45,7 +46,7 @@ $$
 
 ### Vector Dot product
 _"Where are the vectors pointing in relation to each other"_
-
+_Imagine a ray has been cast from the camera to a surface point. That point is now the reference to a specific single pixel on the screen. To get the brightness of that point, we need to calculate the relationship/alignment/directional similarity of the normal of the surface that the point belongs to, and the light sources light vector. This is where we use dot product(with normalized normal and light source ray, because we only care about the angles, not magnitudes)_
 $$
 \mathbf{a} \cdot \mathbf{b} = a_x b_x + a_y b_y + a_z b_z
 $$
@@ -63,6 +64,7 @@ with normalised vectors
 ### Vector cross product
 
 _"a new vector perpendicular to the originals"_
+_Imagine a surface. That surface needs a normal vector for all the other ray casting math we do. That is the cross product after it has been normalized_
 
 $$
 \mathbf{a} \times \mathbf{b} =
