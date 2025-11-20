@@ -67,6 +67,7 @@ with normalised vectors
 ### Vector cross product
 
 _"a new vector perpendicular to the originals"_
+
 _Imagine a surface. That surface needs a normal vector for all the other ray casting math we do. That is the cross product after it has been normalized_
 
 $$
