@@ -541,7 +541,6 @@ In this project, we operate in three distinct coordinate spaces:
 * **Object space** – each 3D object’s local coordinate system
 * **World space** – the global scene where all objects are placed relative to each other
 * **Canvas space** – the 2D projection plane (e.g., the rendered image or viewport)
-* **View plane space** – 2D continuous plane in world space where rays intersect before intersecting objects
 
 **Placing Objects in the Scene**
 
